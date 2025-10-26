@@ -1,0 +1,639 @@
+.nestedHierarchyContainer {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+
+  .nestedHierarchyContent {
+    flex: 1;
+    background-color: #f5f5f5;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+}
+
+.nestedHierarchy {
+  padding: 24px;
+  background-color: white;
+  border-radius: 8px;
+  margin: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+    margin: 16px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    margin: 12px;
+    border-radius: 6px;
+  }
+
+  .backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+    margin-bottom: 24px;
+
+    &:hover {
+      background-color: #1565c0;
+      text-decoration: none;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      padding: 8px 16px;
+      font-size: 13px;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .hierarchyStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+
+    @media (max-width: 768px) {
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .statCard {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        padding: 16px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 12px;
+        border-radius: 8px;
+      }
+
+      .statNumber {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 6px;
+
+        @media (max-width: 768px) {
+          font-size: 28px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 24px;
+        }
+      }
+
+      .statLabel {
+        font-size: 13px;
+        opacity: 0.95;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        @media (max-width: 480px) {
+          font-size: 11px;
+        }
+      }
+
+      &.departments {
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+
+        &:hover {
+          box-shadow: 0 8px 20px rgba(25, 118, 210, 0.4);
+        }
+      }
+
+      &.directories {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+
+        &:hover {
+          box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+        }
+      }
+
+      &.branches {
+        background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+
+        &:hover {
+          box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+      }
+
+      &.teams {
+        background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+        box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+
+        &:hover {
+          box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+        }
+      }
+    }
+  }
+
+  .expandCollapseControls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+
+    @media (max-width: 480px) {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button {
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      @media (max-width: 480px) {
+        width: 100%;
+        padding: 10px;
+      }
+    }
+  }
+
+  .emptyState {
+    text-align: center;
+    padding: 60px 20px;
+
+    @media (max-width: 480px) {
+      padding: 40px 16px;
+    }
+
+    .emptyIcon {
+      font-size: 80px;
+      color: #ccc;
+      margin-bottom: 20px;
+
+      @media (max-width: 480px) {
+        font-size: 64px;
+        margin-bottom: 16px;
+      }
+    }
+
+    .emptyTitle {
+      font-size: 20px;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 10px;
+
+      @media (max-width: 480px) {
+        font-size: 18px;
+      }
+    }
+
+    .emptyText {
+      color: #999;
+      font-size: 14px;
+
+      @media (max-width: 480px) {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// Custom accordion styles
+.MuiAccordion-root {
+  &.department {
+    margin-bottom: 16px !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+
+    &::before {
+      display: none !important;
+    }
+
+    .MuiAccordionSummary-root {
+      background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+      color: white;
+      font-weight: 600;
+      min-height: 56px;
+
+      &:hover {
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      }
+    }
+  }
+
+  &.directory {
+    margin-left: 24px !important;
+    margin-bottom: 12px !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+
+    @media (max-width: 768px) {
+      margin-left: 16px !important;
+    }
+
+    @media (max-width: 480px) {
+      margin-left: 12px !important;
+    }
+
+    &::before {
+      display: none !important;
+    }
+
+    .MuiAccordionSummary-root {
+      background-color: #fff3e0;
+      border-left: 4px solid #ff9800;
+      font-weight: 600;
+      min-height: 52px;
+
+      &:hover {
+        background-color: #ffe0b2;
+      }
+    }
+  }
+
+  &.branch {
+    margin-left: 48px !important;
+    margin-bottom: 8px !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06) !important;
+
+    @media (max-width: 768px) {
+      margin-left: 32px !important;
+    }
+
+    @media (max-width: 480px) {
+      margin-left: 24px !important;
+    }
+
+    &::before {
+      display: none !important;
+    }
+
+    .MuiAccordionSummary-root {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      font-weight: 600;
+      min-height: 48px;
+
+      &:hover {
+        background-color: #c8e6c9;
+      }
+    }
+  }
+}
+
+// Team card styles
+.teamCard {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  margin-left: 72px;
+  margin-bottom: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  @media (max-width: 768px) {
+    margin-left: 48px;
+    padding: 12px;
+  }
+
+  @media (max-width: 480px) {
+    margin-left: 36px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    border-color: #9c27b0;
+  }
+
+  .teamHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .teamInfo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      @media (max-width: 480px) {
+        gap: 10px;
+      }
+
+      .teamAvatar {
+        background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+
+        @media (max-width: 480px) {
+          width: 40px;
+          height: 40px;
+          font-size: 14px;
+        }
+      }
+
+      .teamDetails {
+        .teamName {
+          font-weight: 700;
+          color: #333;
+          font-size: 16px;
+          margin-bottom: 4px;
+
+          @media (max-width: 480px) {
+            font-size: 14px;
+          }
+        }
+
+        .teamMeta {
+          font-size: 13px;
+          color: #666;
+
+          @media (max-width: 480px) {
+            font-size: 12px;
+          }
+
+          .teamProject {
+            display: block;
+            margin-top: 4px;
+            font-style: italic;
+            color: #9c27b0;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    .teamActions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      @media (max-width: 768px) {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      @media (max-width: 480px) {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .MuiChip-root {
+        font-size: 11px;
+        font-weight: 600;
+        height: 24px;
+
+        @media (max-width: 480px) {
+          font-size: 10px;
+          height: 22px;
+        }
+      }
+
+      .actionButtons {
+        display: flex;
+        gap: 6px;
+
+        @media (max-width: 480px) {
+          gap: 4px;
+        }
+
+        .MuiIconButton-root {
+          width: 32px;
+          height: 32px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: scale(1.15);
+          }
+
+          @media (max-width: 480px) {
+            width: 28px;
+            height: 28px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark mode styles
+.app.dark {
+  .nestedHierarchyContainer {
+    .nestedHierarchyContent {
+      background-color: #1a1a1a;
+    }
+  }
+
+  .nestedHierarchy {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    .backButton {
+      background-color: #2196f3;
+
+      &:hover {
+        background-color: #1976d2;
+      }
+    }
+
+    .emptyState {
+      .emptyIcon {
+        color: #555;
+      }
+
+      .emptyTitle {
+        color: #c0c0c0;
+      }
+
+      .emptyText {
+        color: #888;
+      }
+    }
+  }
+
+  .MuiAccordion-root {
+    &.department {
+      .MuiAccordionSummary-root {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+      }
+    }
+
+    &.directory {
+      .MuiAccordionSummary-root {
+        background-color: rgba(255, 152, 0, 0.15);
+        border-left-color: #ff9800;
+        color: #ffb74d;
+
+        &:hover {
+          background-color: rgba(255, 152, 0, 0.2);
+        }
+      }
+    }
+
+    &.branch {
+      .MuiAccordionSummary-root {
+        background-color: rgba(76, 175, 80, 0.15);
+        border-left-color: #4caf50;
+        color: #66bb6a;
+
+        &:hover {
+          background-color: rgba(76, 175, 80, 0.2);
+        }
+      }
+    }
+  }
+
+  .teamCard {
+    background: linear-gradient(135deg, #3d3d3d 0%, #2d2d2d 100%);
+    border-color: #555;
+
+    &:hover {
+      border-color: #b3a4fe;
+    }
+
+    .teamHeader {
+      .teamInfo {
+        .teamAvatar {
+          background: linear-gradient(135deg, #b3a4fe 0%, #9c27b0 100%);
+        }
+
+        .teamDetails {
+          .teamName {
+            color: #e0e0e0;
+          }
+
+          .teamMeta {
+            color: #c0c0c0;
+
+            .teamProject {
+              color: #b3a4fe;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Loading states
+.nestedHierarchy {
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #616161;
+    font-size: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+
+    @media (max-width: 480px) {
+      padding: 30px;
+      font-size: 14px;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// Smooth scrollbar
+.nestedHierarchy {
+  overflow-x: auto;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #a0a0a0;
+    }
+  }
+}
+
+.app.dark .nestedHierarchy {
+  &::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+
+    &:hover {
+      background: #5a5a5a;
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "users": [
+    {
+      "id": "da3b",
+      "name": "Mahmoud Saifan",
+      "phone": "76734127",
+      "address": "Barja",
+      "username": "MahmoudSfn",
+      "email": "mahmoud@gmail.com",
+      "password": "mahmoud123",
+      "img": "person8.jpg",
+      "role": "admin"
+    },
+    {
+      "id": "86e8",
+      "name": "Rami Chamaa",
+      "phone": "1234556",
+      "address": "Chhim",
+      "username": "RamiC",
+      "email": "ramichamaa195@gmail.com",
+      "password": "rami243",
+      "img": "person0.jpeg",
+      "role": "user"
+    },
+    {
+      "id": "6795",
+      "name": "Adam Khalil",
+      "phone": "12345",
+      "address": "Barja",
+      "username": "AdamK",
+      "email": "adam@gmail.com",
+      "password": "adam123",
+      "img": "person6.jpg",
+      "role": "user"
+    },
+    {
+      "id": "9273",
+      "name": "Layla Ahmad",
+      "phone": "71239876",
+      "address": "Beirut, Lebanon",
+      "username": "LaylaA",
+      "email": "layla@gmail.com",
+      "password": "layla123",
+      "role": "user",
+      "img": "person4.jpg"
+    },
+    {
+      "id": "a54f",
+      "name": "Nour Al-Hassan",
+      "phone": "76543210",
+      "address": "Tripoli",
+      "username": "NourH",
+      "email": "nour@gmail.com",
+      "password": "nour321",
+      "role": "user",
+      "img": "person7.jpg"
+    },
+    {
+      "id": "73e8",
+      "name": "Mahmoud Saifan",
+      "phone": "76734127",
+      "address": "barja",
+      "username": "MahmoudSfn",
+      "email": "Mahmoud.Saifan@hotmail.com",
+      "password": "mahmoud123",
+      "role": "admin",
+      "img": "mahmoud.jpeg"
+    }
+  ],
+  "departments": [
+    {
+      "id": "1",
+      "name": "Engineering",
+      "description": "Software Development",
+      "manager": "Mahmoud Saifan",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "HR",
+      "description": "Human Resources",
+      "manager": "Rami Chamaa",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Finance",
+      "description": "Financial Operations",
+      "manager": "Waleed Hassan",
+      "status": "active"
+    },
+    {
+      "id": "5",
+      "name": "Operations",
+      "description": "Business Operations",
+      "manager": "Layla Ahmad",
+      "status": "active"
+    },
+    {
+      "id": "9382",
+      "name": "Programming",
+      "description": "asp.net",
+      "manager": "Nour Al-Hassan",
+      "status": "inactive"
+    },
+    {
+      "id": "8c7c",
+      "name": "Data Science ",
+      "description": "Machine Learning & Data Analytics",
+      "manager": "Nour Al-Hassan",
+      "status": "active"
+    }
+  ],
+  "directories": [
+    {
+      "id": "1",
+      "name": "Frontend Development",
+      "department": "Engineering",
+      "description": "Web UI Development",
+      "head": "Layla Ahmad",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Backend Development",
+      "department": "Engineering",
+      "description": "Server & API Development",
+      "head": "Mahmoud Saifan",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "Digital Marketing",
+      "department": "Marketing",
+      "description": "Online Marketing",
+      "head": "Rami Chamaa",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Recruitment",
+      "department": "HR",
+      "description": "Talent Acquisition",
+      "head": "Adam Khalil",
+      "status": "active"
+    },
+    {
+      "id": "88da",
+      "name": "Machine Learning Research",
+      "department": "Data Science ",
+      "description": "Develop and train machine learning models",
+      "head": "Adam Khalil",
+      "status": "inactive"
+    }
+  ],
+  "branches": [
+    {
+      "id": "1",
+      "name": "React Development",
+      "directory": "Frontend Development",
+      "location": "Building A",
+      "supervisor": "Waleed Hassan",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Vue Development",
+      "directory": "Frontend Development",
+      "location": "Building A",
+      "supervisor": "Layla Ahmad",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "Node.js API",
+      "directory": "Backend Development",
+      "location": "Building B",
+      "supervisor": "Adam Khalil",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Database Team",
+      "directory": "Backend Development",
+      "location": "Building B",
+      "supervisor": "Nour Al-Hassan",
+      "status": "active"
+    },
+    {
+      "id": "f8fd",
+      "name": "Laravel PHP",
+      "directory": "Backend Development",
+      "location": "Bir Hassan",
+      "supervisor": "Mahmoud Saifan",
+      "status": "active"
+    },
+    {
+      "id": "677f",
+      "name": "AI Model Training",
+      "directory": "Machine Learning Research",
+      "location": "Building D",
+      "supervisor": "Layla Ahmad",
+      "status": "active"
+    }
+  ],
+  "teams": [
+    {
+      "id": "1",
+      "name": "React Core Team",
+      "branch": "React Development",
+      "teamLead": "Layla Ahmad",
+      "members": 5,
+      "project": "Admin Dashboard",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "React Mobile Team",
+      "branch": "React Development",
+      "teamLead": "Rami Chamaa",
+      "members": 4,
+      "project": "Mobile App",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "API Team Alpha",
+      "branch": "Node.js API",
+      "teamLead": "Adam Khalil",
+      "members": 6,
+      "project": "User Management API",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Database Optimization",
+      "branch": "Database Team",
+      "teamLead": "Nour Al-Hassan",
+      "members": 3,
+      "project": "Performance Tuning",
+      "status": "active"
+    },
+    {
+      "id": "60d3",
+      "name": "Deep Learning Team",
+      "branch": "AI Model Training",
+      "teamLead": "Rami Chamaa",
+      "members": "5",
+      "project": "Neural Network Optimization",
+      "status": "active"
+    }
+  ]
+}
